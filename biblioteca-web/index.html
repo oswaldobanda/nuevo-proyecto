@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Bibliotecas</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login" class="screen active login-screen">
+    <div class="login-left">
+      <div class="circle circle-1"></div>
+      <div class="circle circle-2"></div>
+      <h1 class="brand">Biblio</h1>
+      <h2>Login</h2>
+      <p>Accede al sistema<br>de bibliotecas</p>
+    </div>
+
+    <div class="login-right">
+      <div class="login-card">
+        <div class="top-line"></div>
+        <h2>Bienvenido</h2>
+        <p>Inicia sesión para continuar</p>
+
+        <label>Usuario</label>
+        <input id="usuario" type="text" placeholder="Usuario" />
+
+        <label>Contraseña</label>
+        <input id="clave" type="password" placeholder="Contraseña" />
+
+        <button onclick="login()">Entrar ahora</button>
+        <small>Sistema de bibliotecas</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENÚ -->
+  <section id="menu" class="screen">
+    <header class="header">
+      <button class="back" onclick="cerrarSesion()">← Salir</button>
+      <h1>Sistema de Bibliotecas</h1>
+      <span>Menú principal</span>
+    </header>
+
+    <main class="menu-body">
+      <h2>Selecciona una biblioteca</h2>
+      <p>Elige el módulo en el que deseas registrar información.</p>
+      <div id="infoUsuario" class="user-info"></div>
+      <div id="menuCards" class="cards"></div>
+    </main>
+  </section>
+
+  <!-- ADULTOS -->
+  <section id="adultos" class="screen">
+    <header class="header">
+      <button class="back" onclick="mostrarPantalla('menu')">← Regresar</button>
+      <h1>Sistema de Bibliotecas</h1>
+      <span>Registro adultos</span>
+    </header>
+
+    <main class="network-bg">
+      <div class="form-panel">
+        <h2>Registra un adulto</h2>
+        <p>Completa la información para dar de alta al usuario en la biblioteca.</p>
+
+        <form id="formAdultos" class="grid-form">
+          <div>
+            <label>Nombre completo</label>
+            <input name="nombre_completo" required />
+          </div>
+
+          <div>
+            <label>CURP</label>
+            <input name="curp" required />
+          </div>
+
+          <div>
+            <label>Folio</label>
+            <input name="folio" />
+          </div>
+
+          <div>
+            <label>Fecha de nacimiento</label>
+            <input name="fecha_nacimiento" type="date" required />
+          </div>
+
+          <div>
+            <label>Sexo</label>
+            <select name="sexo" required>
+              <option value="">Seleccionar</option>
+              <option>Masculino</option>
+              <option>Femenino</option>
+              <option>Otro</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Persona discapacitada</label>
+            <select name="persona_discapacitada">
+              <option>Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Foto</label>
+            <input name="foto" type="file" accept="image/*" />
+          </div>
+
+          <div>
+            <label>¿Tiene aval?</label>
+            <select name="tiene_aval" id="adultoTieneAval" onchange="toggleAvalAdultos()">
+              <option>Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </div>
+
+          <div id="avalAdultos" class="subform hidden">
+            <h3>Datos del aval</h3>
+
+            <div>
+              <label>Nombre del aval</label>
+              <input name="aval_nombre" />
+            </div>
+
+            <div>
+              <label>Teléfono del aval</label>
+              <input name="aval_telefono" />
+            </div>
+
+            <div>
+              <label>CURP del aval</label>
+              <input name="aval_curp" />
+            </div>
+          </div>
+        </form>
+
+        <div class="actions">
+          <button onclick="guardarAdulto()">Guardar registro</button>
+          <button class="secondary" onclick="alert('Módulo de modificación pendiente')">Modificar registro</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- NIÑOS -->
+  <section id="ninos" class="screen">
+    <header class="header">
+      <button class="back" onclick="mostrarPantalla('menu')">← Regresar</button>
+      <h1>Sistema de Bibliotecas</h1>
+      <span>Registro niños</span>
+    </header>
+
+    <main class="network-bg">
+      <div class="form-panel">
+        <h2>Registra un niño</h2>
+        <p>Completa la información del menor y de sus tutores autorizados.</p>
+
+        <form id="formNinos" class="grid-form">
+          <h3 class="full">Datos del niño</h3>
+
+          <div>
+            <label>Nombre del niño</label>
+            <input name="nombre_nino" required />
+          </div>
+
+          <div>
+            <label>CURP</label>
+            <input name="curp_nino" required />
+          </div>
+
+          <div>
+            <label>Folio</label>
+            <input name="folio_nino" />
+          </div>
+
+          <div>
+            <label>Fecha de nacimiento</label>
+            <input name="fecha_nacimiento_nino" type="date" required />
+          </div>
+
+          <div>
+            <label>Sexo</label>
+            <select name="sexo_nino" required>
+              <option value="">Seleccionar</option>
+              <option>Masculino</option>
+              <option>Femenino</option>
+              <option>Otro</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Persona discapacitada</label>
+            <select name="persona_discapacitada_nino">
+              <option>Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Foto del niño</label>
+            <input name="foto_nino" type="file" accept="image/*" />
+          </div>
+
+          <h3 class="full">Datos de tutores</h3>
+
+          <div class="subform full">
+            <h3>Tutor autorizado 1</h3>
+            <div><label>Nombre completo</label><input name="tutor_1_nombre" /></div>
+            <div><label>Teléfono</label><input name="tutor_1_telefono" /></div>
+            <div><label>CURP</label><input name="tutor_1_curp" /></div>
+            <div><label>Fecha de nacimiento</label><input name="tutor_1_fecha_nacimiento" type="date" /></div>
+            <div>
+              <label>Sexo</label>
+              <select name="tutor_1_sexo">
+                <option>Seleccionar</option>
+                <option>Masculino</option>
+                <option>Femenino</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div><label>Foto</label><input name="tutor_1_foto" type="file" accept="image/*" /></div>
+          </div>
+
+          <div class="subform full">
+            <h3>Tutor autorizado 2</h3>
+            <div><label>Nombre completo</label><input name="tutor_2_nombre" /></div>
+            <div><label>Teléfono</label><input name="tutor_2_telefono" /></div>
+            <div><label>CURP</label><input name="tutor_2_curp" /></div>
+            <div><label>Fecha de nacimiento</label><input name="tutor_2_fecha_nacimiento" type="date" /></div>
+            <div>
+              <label>Sexo</label>
+              <select name="tutor_2_sexo">
+                <option>Seleccionar</option>
+                <option>Masculino</option>
+                <option>Femenino</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div><label>Foto</label><input name="tutor_2_foto" type="file" accept="image/*" /></div>
+          </div>
+
+          <div class="subform full">
+            <h3>Tutor autorizado 3</h3>
+            <div><label>Nombre completo</label><input name="tutor_3_nombre" /></div>
+            <div><label>Teléfono</label><input name="tutor_3_telefono" /></div>
+            <div><label>CURP</label><input name="tutor_3_curp" /></div>
+            <div><label>Fecha de nacimiento</label><input name="tutor_3_fecha_nacimiento" type="date" /></div>
+            <div>
+              <label>Sexo</label>
+              <select name="tutor_3_sexo">
+                <option>Seleccionar</option>
+                <option>Masculino</option>
+                <option>Femenino</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div><label>Foto</label><input name="tutor_3_foto" type="file" accept="image/*" /></div>
+          </div>
+        </form>
+
+        <div class="actions">
+          <button onclick="guardarNino()">Guardar registro</button>
+          <button class="secondary" onclick="alert('Módulo de modificación pendiente')">Modificar registro</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- RCI -->
+  <section id="rci" class="screen">
+    <header class="header">
+      <button class="back" onclick="mostrarPantalla('menu')">← Regresar</button>
+      <h1>Sistema de Bibliotecas</h1>
+      <span>RCI</span>
+    </header>
+
+    <main class="network-bg">
+      <div class="form-panel">
+        <h2>Sistema RCI</h2>
+        <p>Completa la información institucional.</p>
+
+        <form id="formRci" class="grid-form">
+          <div><label>Nombre</label><input name="nombre" required /></div>
+          <div><label>CURP</label><input name="curp" required /></div>
+          <div><label>Fecha de nacimiento</label><input name="fecha_nacimiento" type="date" required /></div>
+
+          <div>
+            <label>Escolaridad</label>
+            <select name="escolaridad" required>
+              <option value="">Seleccionar</option>
+              <option>Primaria</option>
+              <option>Secundaria</option>
+              <option>Preparatoria</option>
+              <option>Licenciatura</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Sexo</label>
+            <select name="sexo" required>
+              <option value="">Seleccionar</option>
+              <option>Masculino</option>
+              <option>Femenino</option>
+              <option>Otro</option>
+            </select>
+          </div>
+
+          <div><label>Folio</label><input name="folio" /></div>
+
+          <div>
+            <label>¿Usuario de emergencia?</label>
+            <select name="usuario_emergencia" id="rciEmergencia" onchange="toggleEmergenciaRci()">
+              <option>Seleccionar</option>
+              <option>Sí</option>
+              <option>No</option>
+            </select>
+          </div>
+
+          <div id="emergenciaRci" class="subform hidden">
+            <h3>Usuario de emergencia</h3>
+            <div><label>Nombre completo</label><input name="emergencia_nombre" /></div>
+            <div><label>Teléfono</label><input name="emergencia_telefono" /></div>
+            <div><label>CURP</label><input name="emergencia_curp" /></div>
+          </div>
+        </form>
+
+        <div class="actions">
+          <button onclick="guardarRci()">Guardar registro</button>
+          <button class="secondary" onclick="alert('Módulo de modificación pendiente')">Modificar registro</button>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- ASISTENCIAS -->
+  <section id="asistencias" class="screen">
+    <header class="header">
+      <button class="back" onclick="mostrarPantalla('menu')">← Regresar</button>
+      <h1>Sistema de Bibliotecas</h1>
+      <span id="tituloAsistencias">Asistencias</span>
+    </header>
+
+    <main class="two-columns">
+      <div class="panel blue-panel">
+        <h2 id="subtituloAsistencias">Registrar asistencia</h2>
+        <p>Selecciona un usuario registrado. La fecha y horas se capturan automáticamente.</p>
+
+        <label>Nombre registrado</label>
+        <select id="asistenciaNombre"></select>
+
+        <label>Fecha</label>
+        <input id="asistenciaFecha" readonly />
+
+        <label>Hora de entrada</label>
+        <input id="asistenciaEntrada" readonly />
+
+        <label>Hora de salida</label>
+        <input id="asistenciaSalida" readonly />
+
+        <div class="actions">
+          <button onclick="llenarHoraEntrada()">Hora entrada</button>
+          <button onclick="guardarAsistencia()">Guardar entrada</button>
+        </div>
+
+        <div id="botonSalidaPendiente"></div>
+      </div>
+
+      <div class="panel">
+        <h2 id="tablaTituloAsistencias">Asistencias registradas</h2>
+        <p>Busca una persona. Si tiene entrada sin salida, aparecerá el botón para marcar su salida.</p>
+
+        <input id="buscarAsistencia" placeholder="Buscar" oninput="cargarTablaAsistencias()" />
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Fecha</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>Capturó</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyAsistencias"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <!-- SANCIONES -->
+  <section id="sanciones" class="screen">
+    <header class="header">
+      <button class="back" onclick="mostrarPantalla('menu')">← Regresar</button>
+      <h1>Sistema de Bibliotecas</h1>
+      <span id="tituloSanciones">Sanciones</span>
+    </header>
+
+    <main class="two-columns">
+      <div class="panel blue-panel">
+        <h2 id="subtituloSanciones">Registrar sanción</h2>
+
+        <label>Módulo</label>
+        <select id="sancionModulo" onchange="cargarNombresSanciones()">
+          <option>Adultos</option>
+          <option>Niños</option>
+          <option>RCI</option>
+        </select>
+
+        <label>Nombre registrado</label>
+        <select id="sancionNombre"></select>
+
+        <label>Motivo</label>
+        <textarea id="sancionMotivo"></textarea>
+
+        <label>Restricción</label>
+        <textarea id="sancionRestriccion"></textarea>
+
+        <label>¿Es permanente?</label>
+        <select id="sancionPermanente" onchange="toggleFechasSancion()">
+          <option>No</option>
+          <option>Sí</option>
+        </select>
+
+        <div id="fechasSancion" class="grid-2">
+          <div>
+            <label>Fecha inicio</label>
+            <input id="sancionInicio" type="date" />
+          </div>
+          <div>
+            <label>Fecha fin</label>
+            <input id="sancionFin" type="date" />
+          </div>
+        </div>
+
+        <button onclick="guardarSancion()">Guardar sanción</button>
+      </div>
+
+      <div class="panel">
+        <h2>Sanciones registradas</h2>
+        <input id="buscarSancion" placeholder="Buscar sanción" oninput="cargarTablaSanciones()" />
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Módulo</th>
+                <th>Motivo</th>
+                <th>Permanente</th>
+                <th>Vigencia</th>
+                <th>Capturó</th>
+              </tr>
+            </thead>
+            <tbody id="tbodySanciones"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/adultos.js"></script>
+  <script src="js/ninos.js"></script>
+  <script src="js/rci.js"></script>
+  <script src="js/asistencias.js"></script>
+  <script src="js/sanciones.js"></script>
+</body>
+</html>
